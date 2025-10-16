@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2025-10-16T07:28:29 IST" name="Suite" finished-at="2025-10-16T07:28:52 IST" duration-ms="22948">
+    <groups>
+    </groups>
+    <test started-at="2025-10-16T07:28:29 IST" name="Test" finished-at="2025-10-16T07:28:52 IST" duration-ms="22948">
+      <class name="tests.RahulShettyAcademy">
+        <test-method is-config="true" signature="setupDriver()[pri:0, instance:tests.RahulShettyAcademy@4b6e2263]" started-at="2025-10-16T07:28:29 IST" name="setupDriver" finished-at="2025-10-16T07:28:31 IST" duration-ms="1615" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupDriver -->
+        <test-method signature="E2ETesting(pojo.TestData)[pri:0, instance:tests.RahulShettyAcademy@4b6e2263]" started-at="2025-10-16T07:28:31 IST" name="E2ETesting" data-provider="sendData" finished-at="2025-10-16T07:28:51 IST" duration-ms="20833" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[pojo.TestData@71d9cb05]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- E2ETesting -->
+        <test-method is-config="true" signature="endSetUp()[pri:0, instance:tests.RahulShettyAcademy@4b6e2263]" started-at="2025-10-16T07:28:51 IST" name="endSetUp" finished-at="2025-10-16T07:28:52 IST" duration-ms="198" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- endSetUp -->
+      </class> <!-- tests.RahulShettyAcademy -->
+    </test> <!-- Test -->
+  </suite> <!-- Suite -->
+</testng-results>

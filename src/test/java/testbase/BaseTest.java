@@ -1,0 +1,124 @@
+package testbase;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.Properties;
+
+import org.apache.commons.io.FileUtils;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.edge.EdgeOptions;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
+
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import io.github.bonigarcia.wdm.WebDriverManager;
+import page.RegisterPage;
+import pojo.TestData;
+
+public class BaseTest {
+	protected static ThreadLocal<WebDriver> threadLocalDriver = new ThreadLocal<>();
+
+	@BeforeMethod
+	public void setupDriver() throws IOException {
+		Properties property = new Properties();
+		InputStream browserPath = getClass().getClassLoader().getResourceAsStream("GlobalData.properties");
+
+		if (browserPath == null) {
+			throw new FileNotFoundException("GlobalData.properties not found in resources folder");
+		}
+
+		property.load(browserPath);
+		String browserName = property.getProperty("Browser", "firefox").toLowerCase();
+		boolean incognito = Boolean.parseBoolean(property.getProperty("Incognito", "false"));
+
+		WebDriver driver;
+
+		switch (browserName) {
+		case "chrome":
+			WebDriverManager.chromedriver().setup();
+			ChromeOptions chromeOptions = new ChromeOptions();
+			if (incognito) {
+				chromeOptions.addArguments("--incognito");
+			}
+			driver = new ChromeDriver(chromeOptions);
+			break;
+
+		case "firefox":
+			WebDriverManager.firefoxdriver().setup();
+			FirefoxOptions firefoxOptions = new FirefoxOptions();
+			if (incognito) {
+				firefoxOptions.addArguments("-private");
+			}
+			driver = new FirefoxDriver(firefoxOptions);
+			break;
+
+		case "edge":
+			WebDriverManager.edgedriver().setup();
+			EdgeOptions edgeOptions = new EdgeOptions();
+			if (incognito) {
+				edgeOptions.addArguments("--inprivate");
+			}
+			driver = new EdgeDriver(edgeOptions);
+			break;
+
+		default:
+			throw new IllegalArgumentException("Unsupported browser: " + browserName);
+		}
+		threadLocalDriver.set(driver);
+		driver.manage().window().maximize();
+	}
+
+	public static WebDriver getDriver() {
+		return threadLocalDriver.get();
+	}
+
+	public RegisterPage launchApplication() throws IOException {
+		RegisterPage register = new RegisterPage(getDriver());
+		return register;
+	}
+
+	public List<TestData> getJsonData(String filePath) throws IOException {
+		String jsonData = FileUtils.readFileToString(new File(filePath), StandardCharsets.UTF_8);
+
+		ObjectMapper mapper = new ObjectMapper();
+		List<TestData> data = mapper.readValue(jsonData, new TypeReference<List<TestData>>() {
+		});
+		return data;
+	}
+
+	public static String getScreenshot(String testCaseName) throws IOException {
+		TakesScreenshot screenShort = (TakesScreenshot) getDriver();
+		File source = screenShort.getScreenshotAs(OutputType.FILE);
+
+		String folderPath = System.getProperty("user.dir") + File.separator + "screenshots" + File.separator
+				+ testCaseName;
+		new File(folderPath).mkdirs();
+
+	    String screenshotPath = folderPath + File.separator + testCaseName + ".png";
+	    File destination = new File(screenshotPath);
+	    FileUtils.copyFile(source, destination);
+
+	    return destination.getAbsolutePath(); 
+	}
+	
+	@AfterMethod(alwaysRun = true)
+	public void endSetUp() {
+		if (getDriver() != null) {
+			getDriver().quit();
+			threadLocalDriver.remove();
+		}
+	}
+}

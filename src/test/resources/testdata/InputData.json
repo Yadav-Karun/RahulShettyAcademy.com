@@ -1,0 +1,15 @@
+[
+	{
+		"firstName": "Karun",
+		"lastName": "Yadav",
+		"email": "karunyadav@gmail.com",
+		"mobileNumber": "9876543210",
+		"occupation": "Engineer",
+		"password": "Lskrk@123",
+		"confirmPassword": "Lskrk@123",
+		"product": ["ADIDAS ORIGINAL", "IPHONE 13 PRO"],
+		"country": "India",
+		"cvv": "321",
+		"confirmationMessage": " Thankyou for the order."
+	}
+]
